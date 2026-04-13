@@ -1,14 +1,18 @@
 package hh.backendkurssi.parrotapp.web;
 
 import hh.backendkurssi.parrotapp.repository.TypeRepository;
+import jakarta.validation.Valid;
+
 import org.springframework.stereotype.Controller;
 
 import hh.backendkurssi.parrotapp.domain.Parrot;
 import hh.backendkurssi.parrotapp.repository.ParrotRepository;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -38,7 +42,18 @@ public class ParrotController {
     }
 
     @PostMapping("/save")
-    public String saveParrot(Parrot parrot) {
+    public String saveParrot(@Valid @ModelAttribute Parrot parrot, BindingResult bindingResult, Model model) {
+        
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("types", typeRepository.findAll());
+
+            if (parrot.getParrotId() != null) {
+                return "editparrot";
+            } else {
+                return "addparrot";
+            }
+        }
+
         parrotRepository.save(parrot);
         return "redirect:/parrots";
     }

@@ -7,31 +7,31 @@
 </head>
 
 <body>
+    <div class="container">
+        <h1 class="mt-4">Parrots</h1>
 
-    <h1>Parrots</h1>
+        <table class="table table-bordered">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Type</th>
+                <th>Actions</th>
+                </thead>
+            </tr>
 
-    <table class="table table-bordered">
-        <tr>
-            <th>Name</th>
-            <th>Age</th>
-            <th>Type</th>
-            <th>Actions</th>
-            </thead>
-        </tr>
+            <tr th:each="parrot : ${parrots}">
+                <td th:text="${parrot.name}"></td>
+                <td th:text="${parrot.age}"></td>
+                <td th:text="${parrot.type.typeName}"></td>
+                <td>
+                    <a th:href="@{/edit/{id}(id=${parrot.parrotId})}" class="btn btn-outline-info btn-sm">Edit</a>
+                    <a th:href="@{/delete/{id}(id=${parrot.parrotId})}" class="btn btn-outline-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        </table>
 
-        <tr th:each="parrot : ${parrots}">
-            <td th:text="${parrot.name}"></td>
-            <td th:text="${parrot.age}"></td>
-            <td th:text="${parrot.type.typeName}"></td>
-            <td>
-                <a th:href="@{/edit/{id}(id=${parrot.parrotId})}" class="btn btn-outline-info btn-sm">Edit</a>
-                <a th:href="@{/delete/{id}(id=${parrot.parrotId})}" class="btn btn-outline-danger btn-sm">Delete</a>
-            </td>
-        </tr>
-    </table>
-
-    <a href="/addparrot" class="btn btn-light">Add a new parrot</a>
-
+        <a href="/addparrot" class="btn btn-light">Add a new parrot</a>
+    </div>
 </body>
 
 </html>

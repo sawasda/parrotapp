@@ -8,6 +8,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 
@@ -25,8 +28,11 @@ public class Parrot {
         this.parrotId = parrotId;
     }
 
+    @NotBlank(message = "Please enter a name")
     private String name;
-    private int age;
+    @PositiveOrZero(message = "Age must be 0 or more")
+    @NotNull(message = "Please enter an age")
+    private Integer age;
 
     @ManyToOne
     @JsonIgnoreProperties("parrots")
@@ -46,7 +52,7 @@ public class Parrot {
         this.name = name;
     }
 
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
 
@@ -54,7 +60,7 @@ public class Parrot {
         return name;
     }
 
-    public int getAge() {
+    public Integer getAge() {
         return age;
     }
 
