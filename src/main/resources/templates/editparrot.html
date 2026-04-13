@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link type="text/css" rel="stylesheet" href="/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" />
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit parrot</title>
+</head>
+
+<body>
+    <h1>Edit parrot</h1>
+    <div>
+        <form th:object="${parrot}" th:action="@{/save}" method="post">
+            <input type="hidden" th:field="*{parrotId}" />
+            <label for="name">Name</label>
+            <input type="text" id="name" th:field="*{name}" />
+            <label for="age">Age</label>
+            <input type="text" id="age" th:field="*{age}" />
+            <label for="type">Type</label>
+            <select id="type" th:field="*{type}">
+                <option th:each="type : ${types}" th:value="${type.typeId}" th:text="${type.typeName}">
+                </option>
+            </select>
+            <button type="submit" class="btn btn-light">Save</button>
+            <a href="/parrots" class="btn btn-light">Cancel</a>
+        </form>
+    </div>
+</body>
+
+</html>

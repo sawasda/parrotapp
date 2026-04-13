@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link type="text/css" rel="stylesheet" href="/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" />
+
+<head>
+    <title>Parrot types</title>
+</head>
+
+<body>
+
+    <h1>Parrot types</h1>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Name</th>
+        </tr>
+
+        <tr th:each="type : ${types}">
+            <td th:text="${type.typeName}"></td>
+        </tr>
+
+    </table>
+</body>
+</html>
