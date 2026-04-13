@@ -3,6 +3,7 @@ package hh.backendkurssi.parrotapp.web;
 import hh.backendkurssi.parrotapp.repository.TypeRepository;
 import jakarta.validation.Valid;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 
 import hh.backendkurssi.parrotapp.domain.Parrot;
@@ -14,7 +15,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 
@@ -28,6 +28,11 @@ public class ParrotController {
         this.typeRepository = typeRepository;
     }
 
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/parrots";
+    }
+    
     @GetMapping("/parrots")
     public String getParrots(Model model) {
         model.addAttribute("parrots", parrotRepository.findAll());
@@ -42,6 +47,7 @@ public class ParrotController {
     }
 
     @PostMapping("/save")
+    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     public String saveParrot(@Valid @ModelAttribute Parrot parrot, BindingResult bindingResult, Model model) {
         
         if (bindingResult.hasErrors()) {
@@ -59,6 +65,7 @@ public class ParrotController {
     }
 
     @GetMapping("/delete/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public String deleteParrot(@PathVariable Long id) {
         parrotRepository.deleteById(id);
         return "redirect:/parrots";
@@ -69,6 +76,11 @@ public class ParrotController {
         model.addAttribute("parrot", parrotRepository.findById(id));
         model.addAttribute("types", typeRepository.findAll());
         return "editparrot";
+    }
+
+    @GetMapping("/login")
+    public String login() {
+        return "login";
     }
 
 }

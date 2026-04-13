@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link type="text/css" rel="stylesheet" href="/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" />
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="mt-4">Sign in</h1>
+        <div th:if="${param.error}">
+            Invalid username or password.
+        </div>
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3"><label>Username: <input type="text" name="username" /> </label></div>
+            <div class="mb-3"><label>Password: <input type="password" name="password" /> </label></div>
+            <div class="mb-3">
+                <input type="submit" value="Sign in" class="btn btn-light" />
+                <a href="/parrots" class="btn btn-light">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

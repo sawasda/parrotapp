@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+    lang="en">
 <link type="text/css" rel="stylesheet" href="/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" />
 
 <head>
@@ -9,28 +10,36 @@
 <body>
     <div class="container">
         <h1 class="mt-4">Parrots</h1>
+        <div th:if="${param.logout}">
+            You have been signed out.
+        </div>
 
         <table class="table table-bordered">
             <tr>
                 <th>Name</th>
                 <th>Age</th>
                 <th>Type</th>
-                <th>Actions</th>
-                </thead>
+                <th sec:authorize="hasAnyAuthority('USER', 'ADMIN')">Actions</th>
             </tr>
 
             <tr th:each="parrot : ${parrots}">
                 <td th:text="${parrot.name}"></td>
                 <td th:text="${parrot.age}"></td>
                 <td th:text="${parrot.type.typeName}"></td>
-                <td>
-                    <a th:href="@{/edit/{id}(id=${parrot.parrotId})}" class="btn btn-outline-info btn-sm">Edit</a>
-                    <a th:href="@{/delete/{id}(id=${parrot.parrotId})}" class="btn btn-outline-danger btn-sm">Delete</a>
+                <td sec:authorize="hasAnyAuthority('USER', 'ADMIN')">
+                    <a sec:authorize="hasAnyAuthority('USER', 'ADMIN')" th:href="@{/edit/{id}(id=${parrot.parrotId})}"
+                        class="btn btn-outline-info btn-sm">Edit</a>
+                    <a sec:authorize="hasAuthority('ADMIN')" th:href="@{/delete/{id}(id=${parrot.parrotId})}"
+                        class="btn btn-outline-danger btn-sm">Delete</a>
                 </td>
             </tr>
         </table>
 
-        <a href="/addparrot" class="btn btn-light">Add a new parrot</a>
+        <a sec:authorize="hasAnyAuthority('USER', 'ADMIN')" href="/addparrot" class="btn btn-light">Add a new parrot</a>
+        <a sec:authorize="isAnonymous()" href="/login" class="btn btn-light">Sign in</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-light">Sign out</button>
+        </form>
     </div>
 </body>
 
